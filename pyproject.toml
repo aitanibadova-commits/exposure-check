@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "exposure-check"
+version = "1.0.0"
+description = "Check what your own domain and repositories expose: SPF/DMARC/DKIM, certificate transparency, TLS and headers, secrets in git history."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Maga" }]
+requires-python = ">=3.10"
+dependencies = ["dnspython>=2.4"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+exposure-check = "exposure_check.cli:main"
+
+[tool.setuptools]
+packages = ["exposure_check"]
